@@ -1,0 +1,21 @@
+--- ini.c.orig	2026-11-29 15:26:32 +0100
++++ ini.c	2026-11-29 15:45:41 +0100
+@@ -198,6 +198,9 @@
+ 
+   /* Load file content into memory, null terminate, init end var */
+   ini->data = malloc(sz + 1);
++  if (!ini->data) {
++    goto fail;
++  }
+   ini->data[sz] = '\0';
+   ini->end = ini->data  + sz;
+   n = fread(ini->data, 1, sz, fp);
+@@ -220,7 +223,7 @@
+ 
+ 
+ void ini_free(ini_t *ini) {
+-  free(ini->data);
++  if (ini->data) free(ini->data);
+   free(ini);
+ }
+ 

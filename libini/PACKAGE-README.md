@@ -3,6 +3,11 @@
 This is a `build2` package for the [`<UPSTREAM-NAME>`](https://<UPSTREAM-URL>)
 C library. It provides <SUMMARY-OF-FUNCTIONALITY>.
 
+This package applies the unmerged upstream fix
+[rxi/ini#7](https://github.com/rxi/ini/pull/7) to `ini.c`: `ini_load()`
+returns `NULL` when it fails to allocate memory for the file contents,
+instead of dereferencing a `NULL` pointer.
+
 
 ## Usage
 
