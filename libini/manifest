@@ -1,6 +1,6 @@
 : 1
 name: libini
-version: 0.1.1-a.0.z
+version: 0.1.1
 language: c
 project: ini
 summary: ANSI C library for loading INI config files
