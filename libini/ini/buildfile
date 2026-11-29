@@ -14,6 +14,20 @@ c.poptions =+ "-I$out_root" "-I$src_root"
 if ($c.target.system == 'mingw32')
   c.loptions += -Wl,--export-all-symbols
 
+# ini.c calls fopen() and sscanf(), which the Microsoft C runtime declares
+# deprecated (C4996 and -Wdeprecated-declarations). The define is the one
+# the warning message names.
+#
+if ($c.target.system == 'win32-msvc')
+  c.poptions += -D_CRT_SECURE_NO_WARNINGS
+
+# ini_load() stores the size_t result of fread() in an int (C4267 with
+# MSVC). The result is at most the int file size it asked to read, so the
+# conversion loses nothing.
+#
+if ($c.id == 'msvc')
+  c.coptions += /wd4267
+
 # Export options.
 #
 lib{ini}:
