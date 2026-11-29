@@ -1,0 +1,19 @@
+: readme
+: Load the sample INI file from the upstream README
+:
+{
+  cat <<EOI >=test.ini
+  ; last modified 1 April 2001 by John Doe
+  [owner]
+  name = John Doe
+  organization = Acme Widgets Inc.
+
+  [database]
+  ; use IP address in case network name resolution is not working
+  server = 192.0.2.62
+  port = 143
+  file = "payroll.dat"
+  EOI
+
+  $* test.ini
+}
